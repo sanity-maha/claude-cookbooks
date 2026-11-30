@@ -1014,3 +1014,16 @@
   categories:
   - Claude Managed Agents
   - Agent Patterns
+- title: Support Agent with Sanity Context and Claude Managed Agents
+  description: Connect a Managed Agent to Sanity Context, a read-only MCP endpoint for content
+    in Sanity. Stores the token in a vault, limits the agent to Sanity tools, loads the
+    endpoint's initial context in each session, checks answers for grounding in code, and works
+    with dataset or Knowledge Base endpoints.
+  path: managed_agents/CMA_with_sanity_context.ipynb
+  authors:
+  - sanity-maha
+  date: '2026-11-30'
+  categories:
+  - Claude Managed Agents
+  - Integrations
+  - Tools
