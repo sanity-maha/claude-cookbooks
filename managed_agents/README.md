@@ -55,6 +55,7 @@ it introduces every API shape the others build on.
 | [`CMA_explore_unfamiliar_codebase.ipynb`](CMA_explore_unfamiliar_codebase.ipynb) | Grounding in an unfamiliar codebase, with a planted stale-doc trap. Sidebar shows how to add resources to a running session via `sessions.resources.add`. |
 | [`CMA_gate_human_in_the_loop.ipynb`](CMA_gate_human_in_the_loop.ipynb) | Human-in-the-loop expense approval via custom-tool `decide()` / `escalate()`. Covers the custom-tool round-trip pattern, the `requires_action` idle bounce, and parallel-tool-call dedupe. |
 | [`CMA_with_mongodb_atlas.ipynb`](CMA_with_mongodb_atlas.ipynb) | **MongoDB Atlas** end to end: three connection paths (host-side custom tool, self-hosted sandbox, self-hosted MCP), the four retrieval patterns (vector / full-text / RRF hybrid / `$graphLookup`), and a human-in-the-loop fraud-review agent that records decisions and an append-only audit trail in the same cluster. Pauses on risky cases via the `requires_action` gate; shows an auto-resolving gate for CI and the webhook handoff for production. |
+| [`CMA_with_sanity_context.ipynb`](CMA_with_sanity_context.ipynb) | **Sanity Context** support agent: connects to a read-only Sanity Context MCP endpoint with the organization token in a vault (`static_bearer`), limits the agent to the Sanity toolset with `always_allow`, loads the endpoint's initial context in each session, stops on `mcp_authentication_failed_error`, and checks that every answer came from a Sanity lookup. Works with dataset or Knowledge Base endpoints. |
 | [`CMA_prompt_versioning_and_rollback.ipynb`](CMA_prompt_versioning_and_rollback.ipynb) | Server-side prompt versioning: create v1, evaluate against a labelled test set, ship v2, detect a regression, roll back by pinning sessions to version 1. Covers `agents.update`, version pinning on `sessions.create`, and where the review gate moves when prompts are not code. |
 | [`CMA_operate_in_production.ipynb`](CMA_operate_in_production.ipynb) | Production setup: MCP toolsets, vaults for per-end-user credentials, the `session.status_idled` and `session.budget_reached` webhook patterns for HITL and cost supervision without long-lived connections, `inference_geo` pinning for residency, and the resource lifecycle CRUD verbs. |
 | [`CMA_remember_user_preferences.ipynb`](CMA_remember_user_preferences.ipynb) | Memory stores: a shopping agent that learns a customer's preferences in one session and recalls them in the next. Covers `memory_stores.create`, the `resources` attachment with per-attachment `instructions`, inspecting and seeding memories from your own application, and combining a per-customer read-write store with a brand-wide read-only store. |
@@ -92,6 +93,10 @@ needs `MONGO_URI` set to an Atlas SRV connection string (an M0
 free cluster works); a provider key — `MDB_ATLAS_API_KEY` or
 `VOYAGE_API_KEY` — is optional and only enables the
 live-embedding and reranker paths.
+The Sanity Context cookbook in `CMA_with_sanity_context.ipynb` needs
+`SANITY_CONTEXT_MCP_URL` and `SANITY_ORGANIZATION_TOKEN` (an organization
+token with Context access); `SANITY_CONTEXT_KB_MCP_URL` is optional and
+enables the Knowledge Base section.
 
 All cookbook fixture data — input CSVs and supporting assets for
 the applied cookbooks, plus the planted-trap fixtures the guided
